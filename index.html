@@ -1,267 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سيرتك الذاتية باحترافية تامة</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Tajawal', sans-serif; background: linear-gradient(160deg,#0f0f1a,#1a1a2e,#16213e); min-height: 100vh; }
-
-  #form-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 40px 20px; }
-  .hero { text-align: center; margin-bottom: 40px; }
-  .hero-badge { font-size: 13px; color: #f0a500; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px; }
-  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px,5vw,48px); color: white; line-height: 1.2; }
-  .hero h1 span { color: #f0a500; }
-  .hero p { color: #aaa; font-size: 15px; margin-top: 12px; }
-
-  .card { background: white; border-radius: 20px; padding: 40px; width: 100%; max-width: 560px; box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .field { margin-bottom: 16px; }
-  .field label { font-size: 13px; font-weight: bold; color: #1a1a2e; display: block; margin-bottom: 6px; }
-  .field input, .field textarea {
-    width: 100%; padding: 12px 14px; border: 2px solid #e2e8f0; border-radius: 10px;
-    font-size: 14px; font-family: 'Tajawal', sans-serif; transition: all 0.2s;
-    direction: ltr; text-align: left;
-  }
-  .field textarea { resize: vertical; }
-  .field input:focus, .field textarea:focus { outline: none; border-color: #f0a500; box-shadow: 0 0 0 3px rgba(240,165,0,0.15); }
-
-  .btn-generate {
-    width: 100%; padding: 16px; margin-top: 24px;
-    background: linear-gradient(135deg,#1a1a2e,#f0a500);
-    color: white; border: none; border-radius: 12px;
-    font-size: 18px; font-family: 'Playfair Display', serif;
-    cursor: pointer; letter-spacing: 1px;
-    box-shadow: 0 8px 30px rgba(240,165,0,0.3);
-    transition: transform 0.2s;
-  }
-  .btn-generate:hover { transform: translateY(-2px); }
-  .error { color: #e53e3e; font-size: 13px; margin-top: 8px; text-align: center; }
-  .footer-note { color: #555; font-size: 12px; margin-top: 20px; }
-
-  #loading-page { display: none; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
-  .spinner { width: 64px; height: 64px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.2); border-top: 4px solid #f0a500; animation: spin 0.8s linear infinite; margin-bottom: 24px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading-text { font-family: 'Playfair Display', serif; font-size: 20px; color: white; margin-bottom: 8px; }
-  .loading-sub { font-size: 14px; color: #aaa; }
-
-  #cv-page { display: none; background: #f9f7f4; min-height: 100vh; padding-bottom: 40px; }
-  .btn-back { margin: 20px; padding: 10px 24px; background: #1a1a2e; color: white; border: none; border-radius: 8px; cursor: pointer; font-family: 'Tajawal', sans-serif; font-size: 14px; }
-  .cv-container { width: 100%; max-width: 800px; margin: 0 auto; background: white; box-shadow: 0 0 40px rgba(0,0,0,0.15); font-family: Georgia, serif; direction: ltr; }
-  .cv-header { background: linear-gradient(135deg,#1a1a2e,#16213e); color: white; padding: 40px; text-align: center; }
-  .cv-name { font-size: 32px; font-weight: bold; letter-spacing: 4px; margin-bottom: 6px; font-family: 'Playfair Display', serif; }
-  .cv-titel { font-size: 16px; color: #f0a500; font-style: italic; margin-bottom: 10px; }
-  .cv-contact { font-size: 13px; color: #aaa; }
-  .cv-body { padding: 30px 40px; }
-  .cv-body h2 { color: #1a1a2e; border-bottom: 3px solid #f0a500; padding-bottom: 8px; font-family: 'Playfair Display', serif; margin: 30px 0 20px; }
-  .section-title { font-size: 13px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: #1a1a2e; border-bottom: 2px solid #f0a500; padding-bottom: 5px; margin: 20px 0 10px; }
-  .item { margin-bottom: 14px; }
-  .item-title { font-weight: bold; color: #1a1a2e; }
-  .item-sub { color: #f0a500; font-size: 13px; }
-  .item-desc { font-size: 13px; color: #555; margin-top: 4px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .tag { background: #1a1a2e; color: white; padding: 4px 14px; border-radius: 20px; font-size: 12px; }
-  .tag-gold { background: #f0a500; }
-  .anschreiben p { font-size: 14px; color: #333; line-height: 1.8; margin-bottom: 14px; }
-  .print-btn-wrap { text-align: center; padding: 20px 0 40px; }
-  .btn-print { padding: 14px 40px; background: linear-gradient(135deg,#1a1a2e,#f0a500); color: white; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-family: 'Playfair Display', serif; box-shadow: 0 4px 20px rgba(240,165,0,0.4); }
-
-  @media print {
-    #cv-page { background: white; }
-    .btn-back, .print-btn-wrap { display: none; }
-    .cv-container { box-shadow: none; }
-  }
-  @media (max-width: 500px) {
-    .grid2 { grid-template-columns: 1fr; }
-    .card { padding: 24px; }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:radial-gradient(ellipse at top,#1a1a3e 0%,#0a0a1a 60%);min-height:100vh;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.robot{font-size:64px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.badge{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:50px;padding:8px 24px;font-size:14px;color:#ccc;margin-bottom:28px;display:inline-block}
+h1{font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1.1;margin-bottom:8px}
+.gold{color:#f0a500}
+.subtitle{font-size:18px;color:#aaa;margin-bottom:32px}
+.flags{font-size:36px;margin-bottom:32px;letter-spacing:8px}
+.features{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:36px}
+.feat{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:10px 18px;font-size:14px}
+.price-box{background:linear-gradient(135deg,#f0a500,#f5c842);border-radius:20px;padding:28px 60px;margin-bottom:28px;display:inline-block;box-shadow:0 20px 60px rgba(240,165,0,0.4)}
+.price-num{font-size:clamp(56px,10vw,80px);font-weight:900;color:#1a1a2e;line-height:1}
+.price-sub{font-size:16px;color:rgba(26,26,46,0.7);margin-top:6px}
+.btn-wa{display:block;width:fit-content;margin:0 auto 16px;background:#25D366;color:white;border:none;border-radius:50px;padding:18px 48px;font-size:20px;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 10px 40px rgba(37,211,102,0.4);transition:transform 0.2s}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-auto{background:transparent;color:#f0a500;border:2px solid #f0a500;border-radius:50px;padding:14px 36px;font-size:16px;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer;transition:all 0.2s;margin-bottom:32px}
+.btn-auto:hover{background:#f0a500;color:white}
+.note{font-size:13px;color:#555}
+#landing-page{display:flex;flex-direction:column;align-items:center}
+#form-page{display:none;width:100%;max-width:560px;margin:0 auto}
+.form-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:36px;text-align:right}
+.form-card h2{font-size:24px;margin-bottom:24px;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{font-size:13px;color:#aaa;display:block;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;color:white;font-size:14px;font-family:'Tajawal',sans-serif;direction:ltr;text-align:left;transition:border-color 0.2s}
+.field input:focus,.field textarea:focus{outline:none;border-color:#f0a500}
+.field textarea{resize:vertical}
+.btn-gen{width:100%;padding:16px;margin-top:20px;background:linear-gradient(135deg,#f0a500,#f5c842);color:#1a1a2e;border:none;border-radius:12px;font-size:18px;font-weight:900;font-family:'Tajawal',sans-serif;cursor:pointer;transition:transform 0.2s}
+.btn-gen:hover{transform:translateY(-2px)}
+.btn-back-form{background:none;border:none;color:#aaa;font-size:14px;cursor:pointer;margin-bottom:20px;font-family:'Tajawal',sans-serif}
+.error{color:#ff6b6b;font-size:13px;text-align:center;margin-top:8px}
+#loading-page{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:60vh}
+.spinner{width:64px;height:64px;border-radius:50%;border:4px solid rgba(255,255,255,0.1);border-top:4px solid #f0a500;animation:spin 0.8s linear infinite;margin-bottom:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cv-page{display:none;background:#f9f7f4;min-height:100vh;color:#1a1a2e;text-align:right;padding-bottom:40px;width:100%}
+.cv-topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#1a1a2e}
+.cv-topbar button{background:none;border:1px solid rgba(255,255,255,0.3);color:white;padding:8px 20px;border-radius:8px;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:14px}
+.btn-print-top{background:#f0a500!important;border:none!important;color:#1a1a2e!important;font-weight:700!important}
+.cv-wrap{max-width:800px;margin:20px auto;background:white;box-shadow:0 0 40px rgba(0,0,0,0.15);font-family:Georgia,serif;direction:ltr;text-align:left}
+.cv-header{background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;padding:40px;text-align:center}
+.cv-name{font-size:30px;font-weight:bold;letter-spacing:4px;margin-bottom:6px}
+.cv-titel{font-size:15px;color:#f0a500;font-style:italic;margin-bottom:10px}
+.cv-contact{font-size:13px;color:#aaa}
+.cv-body{padding:30px 40px}
+.cv-body h2{color:#1a1a2e;border-bottom:3px solid #f0a500;padding-bottom:8px;margin:30px 0 20px;font-size:18px}
+.sec{font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#1a1a2e;border-bottom:2px solid #f0a500;padding-bottom:5px;margin:20px 0 10px}
+.item{margin-bottom:14px}
+.item-t{font-weight:bold;color:#1a1a2e}
+.item-s{color:#f0a500;font-size:13px}
+.item-d{font-size:13px;color:#555;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tag{background:#1a1a2e;color:white;padding:4px 14px;border-radius:20px;font-size:12px}
+.tag-g{background:#f0a500}
+.lettre p{font-size:14px;color:#333;line-height:1.8;margin-bottom:14px}
+@media print{#cv-page{background:white}.cv-topbar{display:none}.cv-wrap{box-shadow:none;margin:0}}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}.form-card{padding:24px}}
 </style>
 </head>
 <body>
 
-<!-- FORM -->
-<div id="form-page">
-  <div class="hero">
-    <div class="hero-badge">🤖 مدعوم بالذكاء الاصطناعي</div>
-    <h1>سيرتك الذاتية<br><span>باحترافية تامة</span></h1>
-    <p>Lebenslauf + Anschreiben بالألمانية في ثوانٍ 🇩🇪</p>
+<div id="landing-page">
+  <div class="robot">&#x1F916;</div>
+  <div class="badge">&#x062E;&#x062F;&#x0645;&#x0629; CV &#x0627;&#x062D;&#x062A;&#x0631;&#x0627;&#x0641;&#x064A;</div>
+  <h1>&#x633;&#x64A;&#x631;&#x062A;&#x643; &#x627;&#x644;&#x630;&#x627;&#x062A;&#x064A;&#x629;<br><span class="gold">&#x628;&#x627;&#x62D;&#x62A;&#x631;&#x627;&#x641;&#x064A;&#x629; &#x62A;&#x627;&#x645;&#x629;</span></h1>
+  <p class="subtitle">Lebenslauf + Anschreiben &#x628;&#x627;&#x644;&#x623;&#x644;&#x645;&#x627;&#x646;&#x064A;&#x629; &#x1F1E9;&#x1F1EA;</p>
+  <div class="flags">&#x1F1F2;&#x1F1E6; &#x1F1E9;&#x1F1EA;</div>
+  <div class="features">
+    <div class="feat">&#x1F1E9;&#x1F1EA; CV &#x623;&#x644;&#x645;&#x627;&#x646;&#x064A;</div>
+    <div class="feat">&#x2709;&#xFE0F; Anschreiben</div>
+    <div class="feat">&#x26A1; 5 &#x062F;&#x0642;&#x0627;&#x0626;&#x0642;</div>
   </div>
-  <div class="card">
-    <div class="grid2">
-      <div class="field"><label>الاسم الأول</label><input id="prenom" placeholder="Youssef"></div>
-      <div class="field"><label>اللقب</label><input id="nom" placeholder="Alaoui"></div>
-    </div>
-    <div class="field"><label>المنصب المطلوب</label><input id="poste" placeholder="Krankenpfleger / Infirmier"></div>
-    <div class="grid2">
-      <div class="field"><label>البريد الإلكتروني</label><input id="email" placeholder="email@gmail.com"></div>
-      <div class="field"><label>الهاتف</label><input id="telephone" placeholder="0612345678"></div>
-    </div>
-    <div class="field"><label>المدينة</label><input id="ville" placeholder="Casablanca"></div>
-    <div class="field"><label>التجربة المهنية</label><textarea id="experience" rows="3" placeholder="2 ans soins aux patients, urgences..."></textarea></div>
-    <div class="field"><label>التكوين / الدراسة</label><input id="formation" placeholder="Diplôme Infirmier 2022"></div>
-    <div class="field"><label>المهارات</label><input id="competences" placeholder="Soins infirmiers, Urgences, Pédiatrie"></div>
-    <p class="error" id="error-msg"></p>
-    <button class="btn-generate" onclick="generate()">🚀 إنشاء CV الآن</button>
+  <div class="price-box">
+    <div class="price-num">99 &#x062F;&#x0631;&#x0647;&#x0645;</div>
+    <div class="price-sub">&#x641;&#x642;&#x0637; &mdash; &#x062F;&#x0641;&#x0639;&#x0629; &#x648;&#x0627;&#x062D;&#x062F;&#x0629;</div>
   </div>
-  <p class="footer-note">مجاني تماماً • بدون تسجيل</p>
+  <br>
+  <a class="btn-wa" href="https://wa.me/212632098393?text=&#x627;&#x644;&#x633;&#x644;&#x627;&#x645; &#x639;&#x644;&#x064A;&#x643;&#x645;&#x060C; &#x628;&#x63A;&#x064A;&#x062A; CV &#x627;&#x62D;&#x62A;&#x631;&#x627;&#x641;&#x064A;" target="_blank">&#x1F4AC; &#x0627;&#x0637;&#x0644;&#x0628; &#x0639;&#x0628;&#x0631; &#x0648;&#x0627;&#x062A;&#x0633;&#x0627;&#x0628;</a>
+  <br>
+  <button class="btn-auto" onclick="showForm()">&#x1F680; &#x623;&#x646;&#x634;&#x0626; CV &#x0627;&#x0644;&#x0622;&#x0646; &#x0623;&#x0648;&#x062A;&#x0648;&#x0645;&#x0627;&#x062A;&#x064A;&#x0643;</button>
+  <p class="note">&#x0645;&#x062F;&#x0639;&#x0648;&#x0645; &#x0628;&#x0627;&#x0644;&#x0630;&#x0643;&#x0627;&#x0621; &#x0627;&#x0644;&#x0627;&#x0635;&#x0637;&#x0646;&#x0627;&#x0639;&#x064A; &bull; &#x0628;&#x062F;&#x0648;&#x0646; &#x062A;&#x0633;&#x062C;&#x064A;&#x0644;</p>
 </div>
 
-<!-- LOADING -->
+<div id="form-page">
+  <button class="btn-back-form" onclick="showLanding()">&#x2190; &#x0631;&#x062C;&#x0648;&#x0639;</button>
+  <div class="form-card">
+    <h2>&#x1F1E9;&#x1F1EA; &#x0623;&#x062F;&#x062E;&#x0644; &#x0645;&#x0639;&#x0644;&#x0648;&#x0645;&#x0627;&#x062A;&#x0643;</h2>
+    <div class="grid2">
+      <div class="field"><label>&#x0627;&#x0644;&#x0627;&#x0633;&#x0645; &#x0627;&#x0644;&#x0623;&#x0648;&#x0644;</label><input id="prenom" placeholder="Youssef"></div>
+      <div class="field"><label>&#x0627;&#x0644;&#x0644;&#x0642;&#x0628;</label><input id="nom" placeholder="Alaoui"></div>
+    </div>
+    <div class="field"><label>&#x0627;&#x0644;&#x0645;&#x0646;&#x0635;&#x0628; &#x0627;&#x0644;&#x0645;&#x0637;&#x0644;&#x0648;&#x0628;</label><input id="poste" placeholder="Krankenpfleger / Infirmier"></div>
+    <div class="grid2">
+      <div class="field"><label>&#x0627;&#x0644;&#x0628;&#x0631;&#x064A;&#x062F; &#x0627;&#x0644;&#x0625;&#x0644;&#x0643;&#x062A;&#x0631;&#x0648;&#x0646;&#x064A;</label><input id="email" placeholder="email@gmail.com"></div>
+      <div class="field"><label>&#x0627;&#x0644;&#x0647;&#x0627;&#x062A;&#x0641;</label><input id="telephone" placeholder="0612345678"></div>
+    </div>
+    <div class="field"><label>&#x0627;&#x0644;&#x0645;&#x062F;&#x064A;&#x0646;&#x0629;</label><input id="ville" placeholder="Casablanca"></div>
+    <div class="field"><label>&#x0627;&#x0644;&#x062A;&#x062C;&#x0631;&#x0628;&#x0629; &#x0627;&#x0644;&#x0645;&#x0647;&#x0646;&#x064A;&#x0629;</label><textarea id="experience" rows="3" placeholder="2 ans soins aux patients..."></textarea></div>
+    <div class="field"><label>&#x0627;&#x0644;&#x062A;&#x0643;&#x0648;&#x064A;&#x0646; / &#x0627;&#x0644;&#x062F;&#x0631;&#x0627;&#x0633;&#x0629;</label><input id="formation" placeholder="Diplome Infirmier 2022"></div>
+    <div class="field"><label>&#x0627;&#x0644;&#x0645;&#x0647;&#x0627;&#x0631;&#x0627;&#x062A;</label><input id="competences" placeholder="Soins infirmiers, Urgences..."></div>
+    <p class="error" id="error-msg"></p>
+    <button class="btn-gen" onclick="generate()">&#x1F680; &#x0625;&#x0646;&#x0634;&#x0627;&#x0621; CV &#x0627;&#x0644;&#x0622;&#x0646;</button>
+  </div>
+</div>
+
 <div id="loading-page">
   <div class="spinner"></div>
-  <div class="loading-text">جاري إنشاء CV الخاص بك...</div>
-  <div class="loading-sub">Der KI generiert Ihren Lebenslauf... 🇩🇪</div>
+  <p style="font-size:18px;margin-bottom:8px">&#x062C;&#x0627;&#x0631;&#x064A; &#x0625;&#x0646;&#x0634;&#x0627;&#x0621; CV &#x0627;&#x0644;&#x062E;&#x0627;&#x0635; &#x0628;&#x0643;...</p>
+  <p style="color:#aaa;font-size:14px">Der KI generiert Ihren Lebenslauf... &#x1F1E9;&#x1F1EA;</p>
 </div>
 
-<!-- CV OUTPUT -->
 <div id="cv-page">
-  <button class="btn-back" onclick="goBack()">← رجوع</button>
-  <div class="cv-container">
+  <div class="cv-topbar">
+    <button onclick="showLanding()">&#x2190; &#x0631;&#x062C;&#x0648;&#x0639;</button>
+    <span style="color:white;font-size:16px;font-weight:bold">&#x2705; CV &#x062C;&#x0627;&#x0647;&#x0632;!</span>
+    <button class="btn-print-top" onclick="window.print()">&#x1F5A8;&#xFE0F; &#x0637;&#x0628;&#x0627;&#x0639;&#x0629; PDF</button>
+  </div>
+  <div class="cv-wrap">
     <div class="cv-header">
       <div class="cv-name" id="out-name"></div>
       <div class="cv-titel" id="out-titel"></div>
       <div class="cv-contact" id="out-contact"></div>
     </div>
     <div class="cv-body">
-      <h2>🇩🇪 Lebenslauf</h2>
-      <div class="section-title">Profil</div>
+      <h2>&#x1F1E9;&#x1F1EA; Lebenslauf</h2>
+      <div class="sec">Profil</div>
       <p id="out-zusammenfassung" style="font-size:14px;color:#555;line-height:1.7"></p>
-      <div class="section-title">Berufserfahrung</div>
+      <div class="sec">Berufserfahrung</div>
       <div id="out-erfahrungen"></div>
-      <div class="section-title">Ausbildung</div>
+      <div class="sec">Ausbildung</div>
       <div id="out-ausbildung"></div>
-      <div class="section-title">Fähigkeiten</div>
+      <div class="sec">Faehigkeiten</div>
       <div class="tags" id="out-faehigkeiten"></div>
-      <div class="section-title">Sprachen</div>
+      <div class="sec">Sprachen</div>
       <div class="tags" id="out-sprachen"></div>
       <div style="margin-top:40px;border-top:3px solid #f0a500;padding-top:30px">
-        <h2>📝 Anschreiben</h2>
-        <div class="anschreiben" id="out-anschreiben"></div>
+        <h2>&#x1F4DD; Anschreiben</h2>
+        <div class="lettre" id="out-anschreiben"></div>
       </div>
     </div>
-  </div>
-  <div class="print-btn-wrap">
-    <button class="btn-print" onclick="window.print()">🖨️ طباعة / تحميل PDF</button>
   </div>
 </div>
 
 <script>
-  // ضع GROQ API Key ديالك هنا
-  const GROQ_KEY = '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';
-
-  function show(id) {
-    ['form-page','loading-page','cv-page'].forEach(p => {
-      const el = document.getElementById(p);
-      el.style.display = p === id ? (id === 'loading-page' ? 'flex' : 'block') : 'none';
-    });
-  }
-
-  function goBack() { show('form-page'); }
-
-  async function generate() {
-    const prenom = document.getElementById('prenom').value.trim();
-    const nom = document.getElementById('nom').value.trim();
-    const poste = document.getElementById('poste').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const telephone = document.getElementById('telephone').value.trim();
-    const ville = document.getElementById('ville').value.trim();
-    const experience = document.getElementById('experience').value.trim();
-    const formation = document.getElementById('formation').value.trim();
-    const competences = document.getElementById('competences').value.trim();
-
-    if (!prenom || !nom || !poste) {
-      document.getElementById('error-msg').textContent = 'يرجى ملء الاسم والمنصب على الأقل';
-      return;
-    }
-    document.getElementById('error-msg').textContent = '';
-    show('loading-page');
-
-    const prompt = `Generate a professional German CV (Lebenslauf) and German cover letter (Anschreiben) for:
-Name: ${prenom} ${nom}
-Position: ${poste}
-Email: ${email}
-Phone: ${telephone}
-City: ${ville}
-Experience: ${experience}
-Education: ${formation}
-Skills: ${competences}
-
-Respond ONLY with valid JSON, no explanation, no markdown backticks:
-{
-  "cv_de": {
-    "titel": "...",
-    "zusammenfassung": "...",
-    "erfahrungen": [{"stelle":"...","unternehmen":"...","zeitraum":"...","beschreibung":"..."}],
-    "ausbildung": [{"abschluss":"...","schule":"...","jahr":"..."}],
-    "faehigkeiten": ["..."],
-    "sprachen": ["..."]
-  },
-  "anschreiben": "..."
-}`;
-
-    try {
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + GROQ_KEY
-        },
-        body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
-          messages: [
-            { role: 'system', content: 'You are a professional CV writer. Respond ONLY with valid JSON. No text before or after the JSON.' },
-            { role: 'user', content: prompt }
-          ],
-          max_tokens: 3000
-        })
-      });
-
-      const data = await res.json();
-      const text = data.choices[0].message.content;
-      const match = text.match(/\{[\s\S]*\}/);
-      if (!match) throw new Error('No JSON');
-      const parsed = JSON.parse(match[0]);
-      renderCV(parsed, { prenom, nom, email, telephone, ville });
-      show('cv-page');
-    } catch(e) {
-      show('form-page');
-      document.getElementById('error-msg').textContent = 'حدث خطأ، حاول مرة أخرى';
-      console.error(e);
-    }
-  }
-
-  function renderCV(data, client) {
-    const cv = data.cv_de;
-    document.getElementById('out-name').textContent = `${client.prenom.toUpperCase()} ${client.nom.toUpperCase()}`;
-    document.getElementById('out-titel').textContent = cv.titel;
-    document.getElementById('out-contact').textContent = `${client.email} | ${client.telephone} | ${client.ville}`;
-    document.getElementById('out-zusammenfassung').textContent = cv.zusammenfassung;
-
-    document.getElementById('out-erfahrungen').innerHTML = cv.erfahrungen.map(e => `
-      <div class="item">
-        <div class="item-title">${e.stelle}</div>
-        <div class="item-sub">${e.unternehmen} | ${e.zeitraum}</div>
-        <div class="item-desc">${e.beschreibung}</div>
-      </div>`).join('');
-
-    document.getElementById('out-ausbildung').innerHTML = cv.ausbildung.map(f => `
-      <div class="item">
-        <div class="item-title">${f.abschluss}</div>
-        <div class="item-sub">${f.schule} | ${f.jahr}</div>
-      </div>`).join('');
-
-    document.getElementById('out-faehigkeiten').innerHTML = cv.faehigkeiten.map(c =>
-      `<span class="tag">${c}</span>`).join('');
-
-    document.getElementById('out-sprachen').innerHTML = cv.sprachen.map(l =>
-      `<span class="tag tag-gold">${l}</span>`).join('');
-
-    document.getElementById('out-anschreiben').innerHTML = data.anschreiben
-      .split('\n').filter(p => p.trim()).map(p => `<p>${p}</p>`).join('');
-  }
+var GROQ_KEY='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';
+function showLanding(){document.getElementById('landing-page').style.display='flex';document.getElementById('form-page').style.display='none';document.getElementById('loading-page').style.display='none';document.getElementById('cv-page').style.display='none';document.body.style.background='radial-gradient(ellipse at top,#1a1a3e 0%,#0a0a1a 60%)';}
+function showForm(){document.getElementById('landing-page').style.display='none';document.getElementById('form-page').style.display='block';}
+function showLoading(){document.getElementById('form-page').style.display='none';document.getElementById('loading-page').style.display='flex';}
+function showCV(){document.getElementById('loading-page').style.display='none';document.getElementById('cv-page').style.display='block';document.body.style.background='#f9f7f4';}
+async function generate(){
+var prenom=document.getElementById('prenom').value.trim();
+var nom=document.getElementById('nom').value.trim();
+var poste=document.getElementById('poste').value.trim();
+var email=document.getElementById('email').value.trim();
+var telephone=document.getElementById('telephone').value.trim();
+var ville=document.getElementById('ville').value.trim();
+var experience=document.getElementById('experience').value.trim();
+var formation=document.getElementById('formation').value.trim();
+var competences=document.getElementById('competences').value.trim();
+if(!prenom||!nom||!poste){document.getElementById('error-msg').textContent='يرجى ملء الاسم والمنصب على الأقل';return;}
+document.getElementById('error-msg').textContent='';
+showLoading();
+var prompt='Generate a professional German CV and cover letter for: Name: '+prenom+' '+nom+', Position: '+poste+', Email: '+email+', Phone: '+telephone+', City: '+ville+', Experience: '+experience+', Education: '+formation+', Skills: '+competences+'. Respond ONLY with valid JSON: {"cv_de":{"titel":"...","zusammenfassung":"...","erfahrungen":[{"stelle":"...","unternehmen":"...","zeitraum":"...","beschreibung":"..."}],"ausbildung":[{"abschluss":"...","schule":"...","jahr":"..."}],"faehigkeiten":["..."],"sprachen":["..."]},"anschreiben":"..."}';
+try{
+var res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_KEY},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'You are a CV writer. Respond ONLY with valid JSON.'},{role:'user',content:prompt}],max_tokens:3000})});
+var data=await res.json();
+var text=data.choices[0].message.content;
+var match=text.match(/\{[\s\S]*\}/);
+if(!match)throw new Error('No JSON');
+var parsed=JSON.parse(match[0]);
+renderCV(parsed,{prenom:prenom,nom:nom,email:email,telephone:telephone,ville:ville});
+showCV();
+}catch(e){showForm();document.getElementById('error-msg').textContent='حدث خطأ، حاول مرة أخرى';}
+}
+function renderCV(data,c){
+var cv=data.cv_de;
+document.getElementById('out-name').textContent=c.prenom.toUpperCase()+' '+c.nom.toUpperCase();
+document.getElementById('out-titel').textContent=cv.titel;
+document.getElementById('out-contact').textContent=c.email+' | '+c.telephone+' | '+c.ville;
+document.getElementById('out-zusammenfassung').textContent=cv.zusammenfassung;
+document.getElementById('out-erfahrungen').innerHTML=cv.erfahrungen.map(function(e){return'<div class="item"><div class="item-t">'+e.stelle+'</div><div class="item-s">'+e.unternehmen+' | '+e.zeitraum+'</div><div class="item-d">'+e.beschreibung+'</div></div>';}).join('');
+document.getElementById('out-ausbildung').innerHTML=cv.ausbildung.map(function(f){return'<div class="item"><div class="item-t">'+f.abschluss+'</div><div class="item-s">'+f.schule+' | '+f.jahr+'</div></div>';}).join('');
+document.getElementById('out-faehigkeiten').innerHTML=cv.faehigkeiten.map(function(x){return'<span class="tag">'+x+'</span>';}).join('');
+document.getElementById('out-sprachen').innerHTML=cv.sprachen.map(function(x){return'<span class="tag tag-g">'+x+'</span>';}).join('');
+document.getElementById('out-anschreiben').innerHTML=data.anschreiben.split('\n').filter(function(p){return p.trim();}).map(function(p){return'<p>'+p+'</p>';}).join('');
+}
 </script>
 </body>
 </html>
